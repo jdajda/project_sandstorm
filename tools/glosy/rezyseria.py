@@ -1,0 +1,48 @@
+"""Obsada i wskazówki aktorskie. Model rozumie opisy po angielsku. Po zmianie wskazówki usuń nagranie danej kwestii i uruchom generuj.py."""
+# kto: opis głosu, z którego powstaje wzorzec w katalogu wzorce
+OBSADA = {
+    'Cassian Arven': 'A Polish man in his mid thirties, low slightly husky voice, dry and grounded, natural film acting',
+    'Książę Kael': 'A Polish nobleman in his fifties, warm deep resonant voice, tired but dignified, natural film acting',
+    'Nehra': 'A Polish woman in her early forties, clear warm confident alto voice, clean studio recording',
+    'Samir El-Oran': 'A Polish man in his late fifties, rough friendly raspy voice of a mechanic, warm, natural film acting',
+    'Mira Solen': 'A Polish woman in her thirties, low focused voice, quick and alert, natural film acting',
+    'Daron Vesk': 'A Polish man in his fifties, low cold authoritative smooth voice of a commander, clean studio recording',
+    'Kapitan gwardii': 'A Polish man in his forties, deep firm confident baritone voice, clean studio recording',
+    'Gwardzista': 'A Polish man in his late twenties, clear energetic baritone voice, clean studio recording',
+    'Żołnierz Velkaratu': 'A Polish man in his thirties, strong sharp tenor voice, clean studio recording',
+    'Notatki ojca Samira': 'A Polish man in his seventies, old quiet trembling thoughtful voice, natural film acting',
+    '': 'A Polish male narrator in his fifties, deep calm cinematic documentary voice',
+    'Dworzanin': 'A Polish man in his sixties, slightly nasal worried aristocratic voice, natural film acting',
+    'Dworka': 'A Polish woman in her twenties, bright high expressive voice, natural film acting',
+    'Urzędniczka': 'A Polish woman in her fifties, dry matter-of-fact voice, natural film acting',
+    'Skryba': 'A Polish man in his twenties, light curious clear tenor voice, clean studio recording',
+    'Archiwista': 'A Polish man in his forties, soft bookish enthusiastic voice, natural film acting',
+    'Archiwistka': 'A Polish woman in her thirties, soft thoughtful voice, natural film acting',
+    'Mieszkanka': 'A Polish woman in her sixties, low weathered tired voice, natural film acting',
+    'Sprzedawca': 'A Polish man in his forties, cheerful friendly warm voice, clean studio recording',
+    'Podróżny': 'A Polish man in his thirties, tense low worried voice, natural film acting',
+    'Podróżna': 'A Polish woman in her twenties, anxious gentle voice, natural film acting',
+}
+KRZYK = 'shouts loudly with full voice, high-pitched, '      # kwestie z tym początkiem muszą brzmieć jak krzyk; słabsze podejścia odpadają
+# początek kwestii: jak ma być zagrana
+GRA = {
+    'Od trzech dni': 'worried, complaining in a low voice', 'To przez Velkarat': 'frightened, gossiping in a low voice', 'Książę odwołał dziś': 'conspiratorial, intrigued, speaking quietly', 'To pewnie ten': 'curious, excited, speaking quietly',
+    'Znaki z Sepharu': 'excited about a discovery, fast', 'Czyli to nie jest ozdoba': 'amazed realization, then disappointed', 'Książę czeka na pana': 'formal, respectful, serious', 'Podwoiłem dziś': 'tense, worried, lowering his voice', 'Nayrath sprzed': 'quiet wonder, melancholic, talking to himself',
+    'Witaj w pałacu': 'warm welcoming smile, slightly hurried', 'Wezwanie dostałem': 'suspicious, surprised', 'Książę podejrzewa': 'lowering her voice, grave, worried', 'Zaczęło się miesiąc': 'telling a fascinating secret, growing excitement', 'Do czego służy': 'curious, sharp question',
+    'Tego nie wiemy': 'thoughtful, then hopeful and amazed', 'Na planecie, na': 'bitter, grave, slow', 'Czyli Velkarat przyjdzie': 'grim realization, quiet', 'Tego boi się': 'worried, urgent, sincere', 'Za tą bramą': 'calm, helpful, pointing the way', 'Powodzenia, oficerze': 'warm, sincere, encouraging, slightly worried',
+    'Dziękuję, że przyszedłeś': 'relieved, warm, tired', 'Urządzenie Ortheii': 'serious, factual, short', 'Oto ono': 'solemn awe, then bitter suspicion', 'Nie znam całej': 'grave warning, tense, intense', 'Co mam zrobić': 'determined, ready', 'Zawieź Sephar': 'urgent instruction, trusting, serious',
+    'Samoloty Velkaratu!': KRZYK + 'terrified, screaming a warning', 'Uciekajcie! Sufit': KRZYK + 'a woman screaming in terror, crying for help', 'Zablokować wszystkie': KRZYK + 'furious commander barking orders, commanding',
+    'Jestem ranny': 'badly wounded, in pain, gasping for breath, desperate, pleading', 'Nie zostawię cię': 'emotional, desperate, refusing, raised voice', 'Musisz! W hangarze': 'wounded, in pain, urgent, desperate, commanding',
+    'Planeta Nayrath': 'epic, mysterious, slow', 'Cassian Arven, oficer': 'calm, ominous, slow', 'Rozdroże, osada': 'calm, warm, descriptive, slow',
+    'Tu Daron Vesk': 'furious, commanding, raised voice, hunting his prey', 'Udało ci się': 'relieved, overjoyed, excited, out of breath', 'Cassianie, tu Mira Solen': 'urgent, tense, fast, focused', 'Uważaj! Trzy': KRZYK + 'a woman warning in panic, very fast', 'No dalej, jeszcze': 'gritting teeth, straining, desperate, begging his ship',
+    'Na co czekacie': KRZYK + 'furious, impatient, clear strong voice', 'Mam go!': 'triumphant excited shout, adrenaline', 'Trafili mnie!': KRZYK + 'panic, fear, adrenaline', 'O nie, nie': 'panicked, terrified, raised voice, breathless',
+    'Tam jest!': KRZYK + 'aggressive soldier in battle', 'Ognia! Nie': KRZYK + 'aggressive soldier ordering to fire', 'Osłaniajcie': KRZYK + 'soldier in battle, urgent', 'Gdzie on jest': KRZYK + 'angry, frustrated, searching', 'Dostałem!': KRZYK + 'wounded soldier screaming in pain',
+    'Uciekaj stąd! Zatrzymamy': KRZYK + 'heroic, urgent, in battle', 'Bronić pałacu': KRZYK + 'heroic, determined, rallying soldiers in battle', 'Uważaj, są': KRZYK + 'warning in battle, urgent',
+    'To jedyny duży': 'proud but tired', 'Kiedyś był pełny': 'sad, resigned, sighing', 'Rozdroże żyje': 'cheerful, talkative, proud', 'Na północ mało': 'suddenly serious, ominous, lowering his voice', 'Widziałem dym': 'shaken, frightened, speaking quietly', 'Oby nie przyszli': 'scared, fragile, voice trembling',
+    'Ładny statek': 'friendly, curious, amused', 'Przysyła mnie': 'cautious, quiet, serious', 'To jest Sephar': 'shocked, alarmed, urgent low voice, then deeply moved', 'Był w pierwszej': 'moved, nostalgic, growing excitement', 'Gdzie dokładnie': 'eager, impatient, focused', 'Ojciec nie zostawił': 'practical, thinking aloud, energetic', 'Weź też naboje': 'caring, worried, serious', 'Stacja radiowa to': 'friendly, helpful',
+    'Cassianie, żyję': 'tired but relieved, warm, sincere, serious', 'Sprawdź, co jest': 'serious urgent warning, tense, sincere', 'Cassianie, tu Mira. Żołnierze': 'alarmed, urgent, fast, frightened, raised voice', 'Statek jest zatankowany': KRZYK + 'brave, urgent, over the noise of battle', 'Widzę cię na radarze': 'focused, tense, quick',
+    'Znalazłem wrota': 'awe, trembling with excitement, then sad regret', 'Dalej nie polecę': 'determined, quiet, talking to himself', 'Sephar sam się': 'astonished, breathless wonder', 'Cassianie, uciekaj': KRZYK + 'a woman in panic, terrified for him', 'Znowu wiedzą': 'angry realization, betrayed, dark, quiet',
+    'Wysoko. Ale ktoś': 'looking up, impressed, calm professional assessment', 'Sephar drży': 'amazed, tense wonder', 'Rysy na podłodze': 'wary, focused, tense, thinking aloud', 'Ślepy korytarz': 'suspicious, dry irony, thinking aloud',
+    'Dzień dwudziesty': 'tired, calm, dry humour, writing a diary in the evening', 'Piasek się rusza': 'alarmed, tense, raised voice', 'We wrotach otworzyła': 'quiet, amazed, out of breath',
+    'Sephar pokazuje': 'fascinated, slow, solemn while reading an ancient text', 'To koło podnosiło': 'impressed, determined, slight smile', 'Karabin! Trudno': 'startled shout, then annoyed, catching his breath', 'Są. Wrota': 'relieved, awed, out of breath',
+}
